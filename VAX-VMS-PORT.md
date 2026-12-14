@@ -332,9 +332,11 @@ Each step ends with `make test`, `make -f pocGNUmakefile test-poc` and
    assembles `POCRTL.MAR`, points `POC$RTL` at `[.KIT]` while `OPP.COM`
    runs (putting back a definition of the process's own after), moves
    `OPP.EXE` to `[.BIN]`, deletes the objects, and makes `OPP.HLB`; it
-   builds only what is not there. `SETUP.COM` defines `OPP` and the first
-   free one of `HLP$LIBRARY`, `HLP$LIBRARY_1`, ... as `OPP.HLB`, unless
-   one names it already, so that `HELP OPP` needs no `/LIBRARY`.
+   builds only what is not there, and shows each step's start, end and
+   CPU time, and last the CPU and elapsed time in all. `SETUP.COM`
+   defines `OPP` and the first free one of `HLP$LIBRARY`,
+   `HLP$LIBRARY_1`, ... as `OPP.HLB`, unless one names it already, so
+   that `HELP OPP` needs no `/LIBRARY`.
 
    `CREATE` takes lines of at most 255 characters, which `make-vax-kit`
    checks of every file; one line of `Opp.Mod`, `--align`'s help, had 565,

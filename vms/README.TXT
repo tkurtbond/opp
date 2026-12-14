@@ -33,6 +33,9 @@ To install it:
 
        $ @BUILD
 
+     It shows each step's start, end and CPU time, and last the CPU
+     and elapsed time in all.
+
   3. In each process that uses opp, once a session or from LOGIN.COM:
 
        $ @dev:[dir.OPP]SETUP

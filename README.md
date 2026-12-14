@@ -106,6 +106,8 @@ ASCII mode, then in an empty directory:
 
 `BUILD.COM` assembles and links `[.BIN]OPP.EXE` and makes the help
 library, with MACRO, LINK and LIBRARY alone; poc need not be installed.
+It shows each step's start, end and CPU time, and last the CPU and
+elapsed time in all.
 `SETUP.COM`, run in each process (from `LOGIN.COM`, say), defines the
 command `OPP` and makes `HELP OPP` work. The kit's `README.TXT` says more.
 
