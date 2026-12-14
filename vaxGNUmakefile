@@ -15,7 +15,9 @@
 # pocGNUmakefile builds in poc-build/, and for the same reasons. There
 # OppHost.Mod is vms/OppHost.Mod, the VMS implementation of the module
 # whose Unix one is OppHost.Mod here. ArgParser is compiled from its source
-# in ARGPARSER_SRC, as the poc library argparser is built for Unix only.
+# in ARGPARSER_SRC, as the poc library argparser is built for Unix only,
+# with ArgParserHost.Mod from its vms/, the VMS version of the module that
+# finds the terminal's width.
 #
 # POC selects another poc, by an absolute path, since it runs in vax-build:
 #
@@ -31,8 +33,9 @@ endif
 BUILDDIR = vax-build
 PROGRAMS = Opp OppDocTest
 # opp's own modules, which poc compiles from source with the programs
-# that import them; OppHost is vms/OppHost.Mod.
-MODULES = OppText OppScanner OppDoc OppFormat OppCheck OppHost ArgParser
+# that import them; OppHost is vms/OppHost.Mod, ArgParserHost ArgParser's
+# vms/ArgParserHost.Mod.
+MODULES = OppText OppScanner OppDoc OppFormat OppCheck OppHost ArgParser ArgParserHost
 
 .PHONY: all clean test-vax kit check-kit
 
@@ -48,6 +51,9 @@ $(BUILDDIR)/OppHost.Mod: vms/OppHost.Mod | $(BUILDDIR)
 	ln -sf $(abspath $<) $@
 
 $(BUILDDIR)/ArgParser.Mod: $(ARGPARSER_SRC)/ArgParser.Mod | $(BUILDDIR)
+	ln -sf $(abspath $<) $@
+
+$(BUILDDIR)/ArgParserHost.Mod: $(ARGPARSER_SRC)/vms/ArgParserHost.Mod | $(BUILDDIR)
 	ln -sf $(abspath $<) $@
 
 $(BUILDDIR)/%.Mod: %.Mod | $(BUILDDIR)

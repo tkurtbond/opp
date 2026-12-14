@@ -25,7 +25,9 @@ kit holds:
                            POCRTL.MAR; and OPP.COM, which assembles and
                            links them
   [.SRC]                   the Oberon-2 source OPP.EXE is built from, with
-                           vms/OppHost.Mod as OPPHOST.MOD and ArgParser.Mod
+                           vms/OppHost.Mod as OPPHOST.MOD, ArgParser.Mod,
+                           and ArgParser's vms/ArgParserHost.Mod as
+                           ARGPARSERHOST.MOD
   [.BIN]                   empty, for OPP.EXE
 
 Every name is the file's own in capitals, and a VMS name; no line begins
@@ -82,6 +84,7 @@ sources = {m + ".Mod": os.path.join(root, m + ".Mod")
            for m in ["Opp", "OppText", "OppScanner", "OppDoc", "OppFormat", "OppCheck"]}
 sources["OppHost.Mod"] = os.path.join(root, "vms", "OppHost.Mod")
 sources["ArgParser.Mod"] = os.path.join(argparser_src, "ArgParser.Mod")
+sources["ArgParserHost.Mod"] = os.path.join(argparser_src, "vms", "ArgParserHost.Mod")
 for name, path in sources.items():
     shutil.copy(path, os.path.join(build, name))
 run(["poc", "-target", "vax-dec-vms", "-clear-library-path", "-import-path",

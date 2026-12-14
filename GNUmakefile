@@ -8,7 +8,8 @@ CC ?= cc
 # there and not next to the sources.
 BUILDDIR = voc-build
 
-# Modules shared between repos, ArgParser.Mod and Err.Mod (both installed
+# Modules shared between repos, ArgParser.Mod, ArgParserHost.Mod and
+# Err.Mod (all installed
 # by the ArgParser repo), are in the directories in VOC_OBERON_MODULES
 # (separated by colons), not here.  make finds them through vpath and
 # symlinks them into voc-build/ too, where voc writes their .sym, .c, .h
@@ -19,7 +20,7 @@ vpath %.Mod $(VOC_OBERON_MODULES)
 
 # Only building needs the shared modules, so clean and uninstall don't
 # check for them.
-SHARED_MODULES = ArgParser.Mod Err.Mod
+SHARED_MODULES = ArgParser.Mod ArgParserHost.Mod Err.Mod
 ifneq ($(if $(MAKECMDGOALS),$(filter-out clean uninstall,$(MAKECMDGOALS)),all),)
 $(foreach m,$(SHARED_MODULES),$(if $(wildcard $(addsuffix /$(m),$(subst :, ,$(VOC_OBERON_MODULES)))),,$(error $(m) is not in VOC_OBERON_MODULES ($(VOC_OBERON_MODULES)); run make install in ~/Repos/Oberon/ArgParser)))
 endif
@@ -67,8 +68,9 @@ all: $(addprefix $(BUILDDIR)/,$(PROGRAMS))
 # (built along with ArgParser.o) and is rebuilt when it changes.
 $(BUILDDIR)/Opp: $(BUILDDIR)/ArgParser.o
 
-# ArgParser writes its errors to standard error with Err.
-$(BUILDDIR)/ArgParser.o: $(BUILDDIR)/Err.o
+# ArgParser writes its errors to standard error with Err, and finds the
+# width of the terminal with ArgParserHost.
+$(BUILDDIR)/ArgParser.o: $(BUILDDIR)/Err.o $(BUILDDIR)/ArgParserHost.o
 
 # opp's own modules, each built before the modules that import it.
 $(BUILDDIR)/Opp: $(addprefix $(BUILDDIR)/,Err.o OppText.o OppScanner.o OppDoc.o \
