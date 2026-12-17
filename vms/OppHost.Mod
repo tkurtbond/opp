@@ -117,12 +117,19 @@ BEGIN
 END WithoutVersion;
 
 (* The file name in the directory dir: dir and name joined
-   (Directories.MakePath), [.OUT] and FOO.MOD giving [.OUT]FOO.MOD. *)
+   (Directories.MakePath), [.OUT] and FOO.MOD giving [.OUT]FOO.MOD. When
+   they make no name RMS takes, too long or no directory, dir and name
+   side by side, which opp then cannot write and says so. *)
 PROCEDURE InDirectory*(dir, name: OppText.Text): OppText.Text;
-  VAR path: ARRAY nameLength OF CHAR;
+  VAR path: ARRAY nameLength OF CHAR; b: OppText.Buffer;
 BEGIN
-  Directories.MakePath(dir^, name^, path);
-  RETURN OppText.New(path)
+  IF Directories.MakePath(dir^, name^, path) THEN
+    RETURN OppText.New(path)
+  ELSE
+    b := OppText.NewBuffer(); OppText.AppendText(b, dir);
+    OppText.AppendText(b, name);
+    RETURN OppText.Slice(b.chars^, 0, b.len)
+  END
 END InDirectory;
 
 (* Whether there is a directory dir. *)

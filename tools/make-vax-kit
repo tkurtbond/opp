@@ -88,7 +88,8 @@ sources["ArgParserHost.Mod"] = os.path.join(argparser_src, "vms", "ArgParserHost
 for name, path in sources.items():
     shutil.copy(path, os.path.join(build, name))
 run(["poc", "-target", "vax-dec-vms", "-clear-library-path", "-import-path",
-     os.path.join(poc_src, "rtl", "vax"), "-build", "Opp.Mod"], cwd=build)
+     os.path.join(poc_src, "rtl", "vax"), "-import-path",
+     os.path.join(poc_src, "rtl", "common"), "-build", "Opp.Mod"], cwd=build)
 
 found = re.findall(r'^  version = "([0-9.]+)";$', open(os.path.join(root, "Opp.Mod")).read(), re.M)
 if len(found) != 1:

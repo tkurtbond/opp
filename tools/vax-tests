@@ -36,7 +36,7 @@ for VMS, where --in-place writes a new version: they run in
 subdirectories of their own.
 
 POC_SRC is poc's source tree (default ~/Repos/Oberon/Peaseblossom),
-for rtl/vax and tools/vax-do; ARGPARSER_SRC is ArgParser's (default
+for rtl/vax, rtl/common and tools/vax-do; ARGPARSER_SRC is ArgParser's (default
 ~/Repos/Oberon/ArgParser); VAX_HOST and VAX_NETRC are tools/vax-do's.
 The work is done in vax-tests/, which is made again each run; -n
 prepares it, with the procedure, VAXTESTS.COM, and stops before the guest. Prints
@@ -101,7 +101,8 @@ shutil.copy(os.path.join(argparser_src, "ArgParser.Mod"), build)
 shutil.copy(os.path.join(argparser_src, "vms", "ArgParserHost.Mod"), build)
 for program in ["Opp", "OppDocTest"]:
     r = run(["poc", "-target", "vax-dec-vms", "-clear-library-path", "-import-path",
-             os.path.join(poc_src, "rtl", "vax"), "-build", program + ".Mod"], cwd=build)
+             os.path.join(poc_src, "rtl", "vax"), "-import-path",
+             os.path.join(poc_src, "rtl", "common"), "-build", program + ".Mod"], cwd=build)
     if r.returncode != 0:
         sys.stderr.write(r.stdout.decode("latin-1") + r.stderr.decode("latin-1"))
         die("poc could not build %s for vax-dec-vms" % program, 1)
